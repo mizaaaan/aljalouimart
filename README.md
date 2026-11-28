@@ -36,6 +36,16 @@ GitHub Pages from `main` / root. Any static host also works (serve `index.html` 
 3. Enable **Enforce HTTPS** once DNS resolves.
 4. `set-domain.py` rewrites canonical / Open Graph / Twitter / JSON-LD / robots / sitemap URLs.
 
+## Meta catalogue feed
+`facebook-catalog.csv` is the product feed for Meta Commerce Manager (Catalogue -> Data sources). Point Meta at
+`https://aljaloui.com/facebook-catalog.csv` and let it refresh on a schedule. Do **not** give Meta `sitemap.xml`:
+a sitemap holds page addresses only, so the import finds no products.
+
+Rebuild it with `python tools/make-catalog-feed.py --upload` after changing a product. Two things there matter:
+the feed's `id` is the product slug, which is exactly what the pixel sends as `content_ids`, and Meta can only
+tie an event to a catalogue item when those agree; and `image_link` points at a JPEG under `products/v5/catalog/`
+because Meta's catalogue takes JPEG and PNG, not the `.webp` the site itself serves.
+
 ## Security notes
 A `Content-Security-Policy` meta tag restricts scripts/styles/fonts to self + Google Fonts. Customer input is only
 ever placed in a URL-encoded WhatsApp link, never into the DOM as HTML.
